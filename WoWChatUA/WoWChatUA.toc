@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: WoWChatUA
+## Notes: Real-time Ukrainian chat translator bridge and quick-phrase combat bar
+## Author: Morlan
+## Version: 2.0.0
+## SavedVariables: WoWChatUADB
+
+WoWChatUA.lua

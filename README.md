@@ -1,21 +1,52 @@
-# WoWChatUA — Ukrainian Chat Translator for World of Warcraft
+# ⚔ WoWChatUA v2.0.0
 
-Real-time Ukrainian chat translation overlay + WoW addon for Windows 10/11.
+Перекладач чату **World of Warcraft** на українську мову в реальному часі з накладним вікном (оверлеєм), розумним словником WoW-сленгу, зворотним перекладом відповідей (`UA → EN`) та панеллю швидких бойових фраз.
 
-## Download & Setup
-1. Install the **WoWChatUA** addon from **[CurseForge](https://www.curseforge.com/wow/addons/wowchatua)** (recommended via the CurseForge App).
-2. Download **`WoWChatUA.exe`** from **[GitHub Releases](https://github.com/morlandlon-netizen/WoWChatUA/releases/tag/v1.0.0)**.
-3. Start World of Warcraft and run `WoWChatUA.exe`.
-4. Drag and resize the overlay over your `General` chat box, then press **`F9`** to lock it.
+## ✨ Основні можливості v2.0.0
 
-## Hotkeys
-- **`F9`** — Lock / unlock overlay (click-through mode)
-- **`~`** *(hold)* — Temporarily hide overlay to click quest/item links in WoW chat
-- **`F7` / `F10`** — Open Ukrainian → English reply bar (copies to clipboard, `↑`/`↓` for history)
-- **`F8`** — Toggle hide / show overlay
-- **`/ua`** *(in-game)* — Show / hide Quick-Phrase Combat Bar
+- **Переклад чату в реальному часі** з англійської та інших мов на українську (з миттєвим пропуском повідомлень, які вже написані українською).
+- **Збереження кольорів якості предметів** (сірий, білий, зелений, синій, фіолетовий, помаранчевий) та **кольорів класів** для ніків гравців.
+- **Прокрутка без розблокування (`F9`):** кнопки `↑ / ↓ / ⤓` (із затисканням ЛКМ), колесо миші при наведенні на верхню панель, а також клавіші `PageUp / PageDown / End` з індикатором нових повідомлень `⤓•`.
+- **Швидкі кнопки каналів:** згортаний ряд `/s`, `/y`, `/p`, `/g`, `/r`, `/1`, `/2`, `/ra` та розумна підстановка ніка останнього співрозмовника у шепіт.
+- **Зворотний переклад відповідей (`UA → EN`):** пишеш українською, натискаєш `Enter` — переклад з потрібною слеш-командою копіюється в буфер обміну.
+- **Окрема вкладка «Лут»** та розумне групування однакових покупок/здобутих предметів `(x2)`, `(x3)` в одному рядку.
+- **Розумний словник (`glossary.json`):** створюється автоматично поруч зі скриптом; можна дописувати власний сленг, скорочення данжів і локацій.
+- **4 теми оформлення:** *Classic Gold*, *Horde Red*, *Minimalist Dark*, *Neon Cyber*.
+- **Стабільність:** пріоритетна черга повідомлень у грі, безпечна обрізка UTF-8, резервний API перекладу (MyMemory) при збоях Google, атомарне збереження конфіга та кешу.
 
-## Build from Source
-```bash
-py -m pip install mss pyinstaller
-py -m PyInstaller --onefile --noconsole --name WoWChatUA translator_overlay.py
+---
+
+## 📦 Встановлення
+
+### 1. Внутрішньоігровий аддон
+1. Завантажте архів із [Releases](https://github.com/morlandlon-netizen/WoWChatUA/releases) або з CurseForge.
+2. Розпакуйте папку `WoWChatUA` (з файлами `WoWChatUA.toc` і `WoWChatUA.lua`) у директорію гри:
+   `World of Warcraft/Interface/AddOns/WoWChatUA`
+3. У налаштуваннях графіки WoW оберіть режим **Оконний (весь екран)** / **Windowed (Fullscreen)**.
+
+### 2. Python-оверлей
+1. Встановіть [Python 3.10+](https://www.python.org/downloads/) (під час встановлення поставте галочку **Add Python to PATH**).
+2. Встановіть бібліотеку `mss` у командному рядку:
+   ```bash
+   pip install mss
+   ```
+3. Покладіть `translator_overlay.pyw` у будь-яку зручну папку (наприклад, `Документи/WoWChatUA`) і запустіть подвійним кліком.
+
+---
+
+## ⌨ Гарячі клавіші
+
+| Клавіша | Дія |
+| --- | --- |
+| `F9` | Закріпити / розблокувати оверлей (режим click-through) |
+| `F8` | Приховати / показати оверлей вручну |
+| `F7` або `F10` | Відкрити швидку відповідь `UA → EN` для активної вкладки |
+| `~` (тримати) | Тимчасово підглянути під вікно чату |
+| `PageUp / PageDown` | Прокрутка чату вгору / вниз без розблокування |
+| `End` | Повернутися в самий низ чату |
+| `/ua` (у чаті WoW) | Показати / сховати панель швидких бойових фраз |
+
+---
+
+## 🔧 Налаштування
+Натисніть `F9` → іконка шестерні `⚙` у правому верхньому куті оверлея, щоб змінити тему, шрифт, прозорість, антиспам, двомовний режим або показ луту у вкладці «Усе».
